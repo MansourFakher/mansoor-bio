@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مەنسوڕ فەخەر | Mansour Fakher</title>
+    <!-- فۆنتی کوردی Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- ئایکۆنەکانی سۆشیاڵ میدیا -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: rgba(10, 17, 32, 0.82);
+            --accent-1: #00e5ff;
+            --accent-2: #0284c7;
+            --accent-3: #38bdf8;
+            --spider-glow: rgba(148, 163, 184, 0.55);
+            --spider-core: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* شاردنەوەی cursorـی ئاسایی لەسەر کۆمپیوتەر/لاپتۆپ تا تەنها جاڵجاڵۆکەکە بمێنێت */
+        @media (pointer: fine) {
+            html, body, a, button, div, span, i, h1, p, strong, footer, .link-btn, .close-modal, .copy-btn, .direct-action-btn, .share-btn {
+                cursor: none !important;
+            }
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 85%, rgba(2, 132, 199, 0.18), transparent 40%),
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* هالەی ڕووناکیی خۆڵەمێشانی و مەیلەو ڕەش بە دەوری جاڵجاڵۆکەدا */
+        .spider-aura {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(203, 213, 225, 0.34) 0%,
+                rgba(71, 85, 105, 0.24) 38%,
+                rgba(15, 23, 42, 0.12) 62%,
+                transparent 75%
+            );
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            filter: blur(2px);
+        }
+
+        /* خودی جاڵجاڵۆکەی Cursor */
+        .spider-cursor {
+            position: fixed;
+            width: 48px;
+            height: 48px;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.75)) drop-shadow(0 0 18px rgba(30, 41, 59, 0.95));
+        }
+
+        .spider-cursor svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* جووڵەی پێیەکانی جاڵجاڵۆکە */
+        .leg-left {
+            transform-origin: 24px 24px;
+            animation: legWalkLeft 0.32s ease-in-out infinite alternate;
+        }
+
+        .leg-right {
+            transform-origin: 24px 24px;
+            animation: legWalkRight 0.32s ease-in-out infinite alternate;
+        }
+
+        @keyframes legWalkLeft {
+            0% { transform: rotate(-7deg); }
+            100% { transform: rotate(8deg); }
+        }
+
+        @keyframes legWalkRight {
+            0% { transform: rotate(7deg); }
+            100% { transform: rotate(-8deg); }
+        }
+
+        /* گەردیلە درەوشاوەکانی خۆڵەمێشانی و مەیلەو ڕەش */
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            box-shadow: 0 0 10px #94a3b8, 0 0 18px #1e293b;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fadeSparkle 0.8s forwards ease-out;
+        }
+
+        @keyframes fadeSparkle {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.95; }
+            100% { transform: scale(0) translate(var(--dx), var(--dy)); opacity: 0; }
+        }
+
+        /* شەپۆلی درەوشاوەی خۆڵەمێشانی و مەیلەو ڕەش لە کاتی دەستلێدان */
+        .touch-ripple {
+            position: fixed;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(203, 213, 225, 0.8);
+            background: radial-gradient(circle, rgba(51, 65, 85, 0.35), transparent 70%);
+            box-shadow: 0 0 18px rgba(148, 163, 184, 0.65), inset 0 0 10px rgba(15, 23, 42, 0.8);
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.5);
+            z-index: 9997;
+            animation: rippleFade 0.8s forwards ease-out;
+        }
+
+        @keyframes rippleFade {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+        }
+
+        /* چوارچێوەی سەرەکی */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 470px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 36px 24px;
+            text-align: center;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 
+                0 0 35px rgba(0, 229, 255, 0.14),
+                0 20px 50px rgba(0, 0, 0, 0.65),
+                inset 0 0 22px rgba(0, 229, 255, 0.05);
+            animation: pulseCard 4.5s infinite alternate;
+        }
+
+        @keyframes pulseCard {
+            0% {
+                box-shadow: 0 0 28px rgba(0, 229, 255, 0.14), 0 20px 50px rgba(0, 0, 0, 0.65);
+                border-color: rgba(0, 229, 255, 0.28);
+            }
+            100% {
+                box-shadow: 0 0 42px rgba(0, 229, 255, 0.28), 0 20px 55px rgba(0, 0, 0, 0.75);
+                border-color: rgba(56, 189, 248, 0.5);
+            }
+        }
+
+        /* وێنەی پرۆفایل بە ئەنیمەیشن و درەوشانەوەی بەردەوام */
+        .profile-wrapper {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: profileFloat 3.5s ease-in-out infinite, profileGlowPulse 2.8s ease-in-out infinite alternate;
+        }
+
+        .profile-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #00e5ff, #0284c7, #38bdf8, transparent, #00e5ff);
+            animation: ringRotate 3.2s linear infinite;
+            z-index: 1;
+        }
+
+        .profile-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 229, 255, 0.45);
+            animation: radarWave 2.6s ease-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes radarWave {
+            0% { transform: scale(0.95); opacity: 0.85; box-shadow: 0 0 12px rgba(0, 229, 255, 0.5); }
+            100% { transform: scale(1.18); opacity: 0; box-shadow: 0 0 25px rgba(0, 229, 255, 0); }
+        }
+
+        @keyframes profileFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes profileGlowPulse {
+            0% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.4), 0 0 40px rgba(2, 132, 199, 0.25); }
+            100% { box-shadow: 0 0 36px rgba(0, 229, 255, 0.8), 0 0 65px rgba(56, 189, 248, 0.45); }
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #060d1b;
+            border: 3px solid #060d1b;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #ffffff, #00e5ff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* دوگمەی هاوبەشکردنی پەڕە */
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(11, 20, 38, 0.9);
+            color: var(--text-primary);
+            border: 1px solid rgba(0, 229, 255, 0.32);
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .share-btn i {
+            color: #00e5ff;
+            font-size: 0.95rem;
+        }
+
+        .share-btn:hover, .share-btn:active {
+            border-color: #00e5ff;
+            background: rgba(17, 31, 58, 0.98);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 20, 38, 0.88);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+
+        .link-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.14), transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .link-btn:hover::before {
+            left: 140%;
+        }
+
+        .link-btn:hover, .link-btn:active {
+            transform: translateY(-3px) scale(1.01);
+            border-color: #00e5ff;
+            background: rgba(17, 31, 58, 0.96);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.32), 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .platform-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .platform-info i {
+            font-size: 1.35rem;
+            width: 28px;
+            text-align: center;
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        /* ڕەنگی ئایکۆنەکان */
+        .fa-phone-volume { color: #34d399; }
+        .fa-envelope { color: #EA4335; }
+        .fa-linkedin { color: #0A66C2; }
+        .fa-facebook { color: #1877F2; }
+        .fa-instagram { color: #E4405F; }
+        .fa-telegram { color: #26A5E4; }
+        .fa-whatsapp { color: #25D366; }
+        .fa-viber { color: #7360F2; }
+        .fa-snapchat { color: #FFFC00; }
+        .fa-tiktok { color: #ff0050; }
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .info-modal {
+            width: 100%;
+            max-width: 425px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: linear-gradient(145deg, rgba(10, 17, 32, 0.98), rgba(15, 29, 54, 0.9));
+            border: 1.5px solid var(--modal-accent, #00e5ff);
+            border-radius: 26px;
+            padding: 28px 22px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.88) translateY(15px);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 0 35px color-mix(in srgb, var(--modal-accent, #00e5ff) 38%, transparent),
+                0 0 75px rgba(0, 229, 255, 0.15),
+                inset 0 0 22px color-mix(in srgb, var(--modal-accent, #00e5ff) 14%, transparent);
+            animation: modalGlowPulse 3s infinite alternate;
+        }
+
+        .modal-overlay.active .info-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        @keyframes modalGlowPulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+        }
+
+        .close-modal:hover {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-icon-header {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid var(--modal-accent, #00e5ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--modal-accent, #00e5ff);
+            box-shadow: 0 0 25px color-mix(in srgb, var(--modal-accent, #00e5ff) 48%, transparent);
+        }
+
+        .info-modal h2 {
+            font-size: 1.22rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px color-mix(in srgb, var(--modal-accent, #00e5ff) 42%, transparent);
+        }
+
+        .info-modal p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: rgba(5, 10, 22, 0.88);
+            border: 1px solid color-mix(in srgb, var(--modal-accent, #00e5ff) 38%, transparent);
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 15px color-mix(in srgb, var(--modal-accent, #00e5ff) 12%, transparent);
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            display: block;
+            text-align: right;
+        }
+
+        .info-value {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #ffffff;
+            direction: ltr;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px color-mix(in srgb, var(--modal-accent, #00e5ff) 42%, transparent);
+        }
+
+        .copy-btn {
+            background: color-mix(in srgb, var(--modal-accent, #00e5ff) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--modal-accent, #00e5ff) 50%, transparent);
+            color: #ffffff;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.25s;
+        }
+
+        .copy-btn:hover {
+            background: var(--modal-accent, #00e5ff);
+            color: #030712;
+            box-shadow: 0 0 15px color-mix(in srgb, var(--modal-accent, #00e5ff) 70%, transparent);
+        }
+
+        .direct-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #0284c7, var(--modal-accent, #00e5ff));
+            color: #030712;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 0 20px color-mix(in srgb, var(--modal-accent, #00e5ff) 45%, transparent);
+            transition: 0.3s;
+        }
+
+        .direct-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px color-mix(in srgb, var(--modal-accent, #00e5ff) 75%, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- یەک Cursorـی درەوشاوە بە شێوەی جاڵجاڵۆکە و ڕووناکیی خۆڵەمێشانی و مەیلەو ڕەش -->
+    <div class="spider-aura" id="spiderAura"></div>
+    <div class="spider-cursor" id="spiderCursor" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- پێیەکانی لای چەپ -->
+            <g class="leg-left" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21 L11 12 L5 15" />
+                <path d="M19 23 L8 19 L3 24" />
+                <path d="M19 26 L8 29 L4 35" />
+                <path d="M20 28 L12 36 L8 43" />
+            </g>
+            <!-- پێیەکانی لای ڕاست -->
+            <g class="leg-right" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M28 21 L37 12 L43 15" />
+                <path d="M29 23 L40 19 L45 24" />
+                <path d="M29 26 L40 29 L44 35" />
+                <path d="M28 28 L36 36 L40 43" />
+            </g>
+            <!-- لاشەی سەرەکی مەیلەو ڕەش و خۆڵەمێشانی -->
+            <ellipse cx="24" cy="28" rx="6.5" ry="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6" />
+            <circle cx="24" cy="18.5" r="4.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5" />
+            <!-- چاوە درەوشاوەکان -->
+            <circle cx="22.3" cy="17.2" r="1.2" fill="#f8fafc" />
+            <circle cx="25.7" cy="17.2" r="1.2" fill="#f8fafc" />
+        </svg>
+    </div>
+
+    <div class="container">
+        <div class="profile-wrapper">
+            <img src="profile.jpg" alt="Mansour Fakher" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Mansour+Fakher&background=0284c7&color=fff&size=200'">
+        </div>
+        
+        <h1>مەنسوڕ فەخەر</h1>
+        
+        <p class="bio">
+            لە ڕێگەی لینکەکانی خوارەوە دەتوانن پەیوەندیم پێوە بکەن.
+        </p>
+
+        <button type="button" class="share-btn" id="sharePageBtn" onclick="sharePage(this)">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>هاوبەشکردنی پەڕە</span>
+        </button>
+
+        <div class="links">
+            <!-- 1- Phone Call -->
+            <div class="link-btn" onclick="openBoxModal('phone')">
+                <div class="platform-info">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>پەیوەندیی تەلەفۆن (Call)</span>
+                </div>
+            </div>
+
+            <!-- 2- Gmail -->
+            <a href="mailto:mansur.fakher.07@gmail.com?subject=%D9%BE%DB%95%DB%8C%D9%88%DB%95%D9%86%D8%AF%DB%8C%DA%A9%D8%B1%D8%AF%D9%86%20%D9%84%DB%95%20%DA%95%DB%8C%DA%AF%DB%95%DB%8C%20%D9%BE%DB%95%DA%95%DB%95%DB%8C%20%D8%AA%D8%A7%DB%8C%D8%A8%DB%95%D8%AA%DB%95%D9%88%DB%95" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>جیمەیڵ (Gmail)</span>
+                </div>
+            </a>
+
+            <!-- 3- LinkedIn -->
+            <a href="https://www.linkedin.com/in/mansour-fakhir-a500323a1?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>لینکدئین (LinkedIn)</span>
+                </div>
+            </a>
+
+            <!-- 4- Facebook -->
+            <a href="https://www.facebook.com/share/1EAKkLk94x/?mibextid=wwXIfr" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>فەیسبووک (Facebook)</span>
+                </div>
+            </a>
+
+            <!-- 5- Instagram -->
+            <a href="https://www.instagram.com/mansour_fakhir?cnvx=MXdhNzF6emdlZ2FmdQ%3D%3D&utm_source=qr" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>ئینستاگرام (Instagram)</span>
+                </div>
+            </a>
+
+            <!-- 6- Telegram -->
+            <div class="link-btn" onclick="openBoxModal('telegram')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>تێلێگرام (Telegram)</span>
+                </div>
+            </div>
+
+            <!-- 7- WhatsApp -->
+            <div class="link-btn" onclick="openBoxModal('whatsapp')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>واتسئەپ (WhatsApp)</span>
+                </div>
+            </div>
+
+            <!-- 8- Viber -->
+            <div class="link-btn" onclick="openBoxModal('viber')">
+                <div class="platform-info">
+                    <i class="fa-brands fa-viber"></i>
+                    <span>ڤایبەر (Viber)</span>
+                </div>
+            </div>
+
+            <!-- 9- Snapchat -->
+            <a href="https://snapchat.com/t/tAEXbCud" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-snapchat"></i>
+                    <span>سناپچات (Snapchat)</span>
+                </div>
+            </a>
+
+            <!-- 10- TikTok -->
+            <a href="https://www.tiktok.com/@mansour_fakhir" target="_blank" class="link-btn">
+                <div class="platform-info">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>تیکتۆک (TikTok)</span>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            © 2026 Mansour Fakher • هەموو مافەکان پارێزراون
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="infoModalOverlay">
+        <div class="info-modal" id="infoModalBox">
+            <button class="close-modal" id="closeInfoModal" aria-label="داخستن">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="modal-icon-header" id="modalIconHeader">
+                <i id="modalIcon" class="fa-brands fa-whatsapp"></i>
+            </div>
+            
+            <h2 id="modalTitle">ناونیشان</h2>
+            <p id="modalDesc">زانیاری پەیوەندیکردن</p>
+
+            <div id="modalFieldsContainer"></div>
+
+            <a href="#" target="_blank" id="modalDirectBtn" class="direct-action-btn" style="display: none;"></a>
+        </div>
+    </div>
+
+    <script>
+        // ١. یەک Cursorـی جاڵجاڵۆکەی درەوشاوە بە ڕووناکیی خۆڵەمێشانی و مەیلەو ڕەش
+        const spiderCursor = document.getElementById('spiderCursor');
+        const spiderAura = document.getElementById('spiderAura');
+        let lastSparkleTime = 0;
+        let touchFadeTimer = null;
+
+        function moveSpiderPointer(x, y, isTouch = false) {
+            spiderCursor.style.left = x + 'px';
+            spiderCursor.style.top = y + 'px';
+            spiderCursor.style.opacity = '1';
+
+            spiderAura.style.left = x + 'px';
+            spiderAura.style.top = y + 'px';
+            spiderAura.style.opacity = '1';
+
+            const now = Date.now();
+            if (now - lastSparkleTime > 38) {
+                lastSparkleTime = now;
+                createSparkle(x, y);
+            }
+
+            if (isTouch) {
+                clearTimeout(touchFadeTimer);
+                touchFadeTimer = setTimeout(() => {
+                    spiderCursor.style.opacity = '0';
+                    spiderAura.style.opacity = '0';
+                }, 450);
+            }
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            moveSpiderPointer(e.clientX, e.clientY, false);
+        });
+
+        document.addEventListener('mouseleave', () => {
+            spiderCursor.style.opacity = '0';
+            spiderAura.style.opacity = '0';
+        });
+
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            moveSpiderPointer(touch.clientX, touch.clientY, true);
+            createTouchRipple(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            moveSpiderPointer(touch.clientX, touch.clientY, true);
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            clearTimeout(touchFadeTimer);
+            touchFadeTimer = setTimeout(() => {
+                spiderCursor.style.opacity = '0';
+                spiderAura.style.opacity = '0';
+            }, 350);
+        });
+
+        function createTouchRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'touch-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 800);
+        }
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            const dx = (Math.random() - 0.5) * 42 + 'px';
+            const dy = (Math.random() - 0.5) * 42 + 'px';
+            sparkle.style.setProperty('--dx', dx);
+            sparkle.style.setProperty('--dy', dy);
+
+            const shades = ['#e2e8f0', '#94a3b8', '#475569', '#1e293b'];
+            const randomShade = shades[Math.floor(Math.random() * shades.length)];
+            sparkle.style.background = randomShade;
+            sparkle.style.boxShadow = `0 0 10px ${randomShade}, 0 0 18px rgba(15, 23, 42, 0.9)`;
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 800);
+        }
+
+        // هاوبەشکردنی پەڕە یان کۆپیکردنی لینک
+        function sharePage(btnElement) {
+            const shareUrl = window.location.href;
+            const shareTitle = document.title;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    url: shareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    const originalHTML = btnElement.innerHTML;
+                    btnElement.innerHTML = '<i class="fa-solid fa-check"></i><span>لینک کۆپی کرا</span>';
+                    setTimeout(() => {
+                        btnElement.innerHTML = originalHTML;
+                    }, 1800);
+                });
+            }
+        }
+
+        // ٢. داتای بۆکسە درەوشاوەکان (تایبەت بە مەنسوڕ فەخەر)
+        const boxesData = {
+            phone: {
+                title: 'پەیوەندیکردنی تەلەفۆنی (سیمکارت)',
+                desc: 'بۆ پەیوەندیکردن بە شێوەی تەلەفۆنی ئاسایی، دەتوانن ژمارەکە کۆپی بکەن یان کلیک لە دوگمەی پەیوەندی بکەن تا ڕاستەوخۆ بچێتە ناو بەرنامەی تەلەفۆن:',
+                icon: 'fa-solid fa-phone-volume',
+                accent: '#34d399',
+                fields: [
+                    { label: 'ژمارەی تەلەفۆن:', value: '07515159469' }
+                ],
+                directUrl: 'tel:+9647515159469',
+                directText: 'تەلەفۆنکردنی ڕاستەوخۆ'
+            },
+            whatsapp: {
+                title: 'پەیوەندیکردن لە ڕێگەی واتسئەپ',
+                desc: 'بۆ پەیوەندیکردن لە ڕێگەی واتسئەپەوە، دەتوانن ئەم ژمارە مۆبایلەی خوارەوە بەکاربهێنن:',
+                icon: 'fa-brands fa-whatsapp',
+                accent: '#25D366',
+                fields: [
+                    { label: 'ژمارەی واتسئەپ:', value: '07515159469' }
+                ],
+                directUrl: 'https://wa.me/9647515159469',
+                directText: 'کردنەوەی چاتی واتسئەپ'
+            },
+            telegram: {
+                title: 'پەیوەندیکردن لە ڕێگەی تێلێگرام',
+                desc: 'لە ڕێگەی لینکی تێلێگرام یان ژمارەی مۆبایلەوە دەتوانن پەیوەندی بکەن:',
+                icon: 'fa-brands fa-telegram',
+                accent: '#26A5E4',
+                fields: [
+                    { label: 'ژمارەی تەلەفۆنی تێلێگرام:', value: '+9647515159469' }
+                ],
+                directUrl: 'https://t.me/contact/1796567723:I86Ddde6chJd3mxW',
+                directText: 'کردنەوەی ئەکاونتی تێلێگرام'
+            },
+            viber: {
+                title: 'پەیوەندیکردن لە ڕێگەی ڤایبەر',
+                desc: 'بۆ پەیوەندیکردن لە ڕێگەی ڤایبەرەوە، ئەم ژمارە مۆبایلە بەکاربهێنن:',
+                icon: 'fa-brands fa-viber',
+                accent: '#7360F2',
+                fields: [
+                    { label: 'ژمارەی ڤایبەر:', value: '07515159469' }
+                ],
+                directUrl: 'viber://chat?number=%2B9647515159469',
+                directText: 'کردنەوەی ڤایبەر'
+            }
+        };
+
+        const infoModalOverlay = document.getElementById('infoModalOverlay');
+        const infoModalBox = document.getElementById('infoModalBox');
+        const closeInfoModal = document.getElementById('closeInfoModal');
+
+        function openBoxModal(platformKey) {
+            const data = boxesData[platformKey];
+            if (!data) return;
+
+            infoModalBox.style.setProperty('--modal-accent', data.accent);
+            document.getElementById('modalIcon').className = data.icon;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+
+            const fieldsContainer = document.getElementById('modalFieldsContainer');
+            fieldsContainer.innerHTML = '';
+
+            data.fields.forEach(f => {
+                const boxDiv = document.createElement('div');
+                boxDiv.className = 'info-box';
+                boxDiv.innerHTML = `
+                    <div>
+                        <span class="info-label">${f.label}</span>
+                        <span class="info-value">${f.value}</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyText('${f.value}', this)">
+                        <i class="fa-regular fa-copy"></i> کۆپی
+                    </button>
+                `;
+                fieldsContainer.appendChild(boxDiv);
+            });
+
+            const directBtn = document.getElementById('modalDirectBtn');
+            if (data.directUrl) {
+                directBtn.href = data.directUrl;
+                directBtn.innerHTML = `<i class="${data.icon}"></i> ${data.directText}`;
+                directBtn.style.display = 'inline-flex';
+            } else {
+                directBtn.style.display = 'none';
+            }
+
+            infoModalOverlay.classList.add('active');
+        }
+
+        closeInfoModal.addEventListener('click', () => {
+            infoModalOverlay.classList.remove('active');
+        });
+
+        infoModalOverlay.addEventListener('click', (e) => {
+            if (e.target === infoModalOverlay) {
+                infoModalOverlay.classList.remove('active');
+            }
+        });
+
+        function copyText(text, btnElement) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btnElement.innerHTML;
+                btnElement.innerHTML = '<i class="fa-solid fa-check"></i> کۆپی کرا';
+                btnElement.style.background = '#22c55e';
+                btnElement.style.color = '#052e16';
+                setTimeout(() => {
+                    btnElement.innerHTML = originalHTML;
+                    btnElement.style.background = '';
+                    btnElement.style.color = '';
+                }, 1800);
+            });
+        }
+    </script>
+</body>
+</html>
